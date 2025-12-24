@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>ALHADI Global Network</title>
+    
+    <!-- Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.4.12/hls.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --alhadi-gold: #fbbf24;
+            --alhadi-primary: #0f172a;
+            --alhadi-accent: #3b82f6;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--alhadi-primary); 
+            color: white; 
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* --- LUXURY SPLASH SCREEN --- */
+        #splash-screen {
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 1)), url('Main_P1.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo-container {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.3));
+        }
+
+        .brand-text {
+            font-size: clamp(2.5rem, 12vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 0.9;
+            text-align: center;
+        }
+
+        .gold-glow {
+            color: var(--alhadi-gold);
+            text-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            padding: 18px 60px;
+            border-radius: 20px;
+            font-weight: 800;
+            color: #000;
+            box-shadow: 0 10px 30px rgba(217, 119, 6, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn-premium:active { transform: scale(0.95); }
+
+        /* --- DASHBOARD STYLES --- */
+        #main-content {
+            background-image: linear-gradient(to bottom, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98)), url('Channel_list_p2.jpg');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 32px;
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+        }
+
+        .social-btn-round {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.2s ease;
+        }
+        .social-btn-round:hover { background: rgba(251, 191, 36, 0.1); border-color: var(--alhadi-gold); color: var(--alhadi-gold); }
+
+        .hide { display: none !important; }
+
+        video {
+            border-radius: 0 0 24px 24px;
+        }
+        
+        .header-logo {
+            height: 40px;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="fixed inset-0 p-8">
+        <div class="mb-auto mt-16 flex flex-col items-center">
+            <div class="logo-container">
+                <img src="https://i.ibb.co/sJvqjQg0/alhadi-logo.png" alt="ALHADI Logo" class="w-full h-full object-contain" onerror="this.src='https://haditv.co.uk/wp-content/uploads/2021/04/Hadi-TV-Logo.png'">
+            </div>
+            <div class="brand-text">ALHADI<br><span class="gold-glow">GLOBAL</span></div>
+            <div class="text-[10px] tracking-[0.8em] font-bold opacity-50 mt-6 uppercase">Worldwide Network</div>
+        </div>
+
+        <div class="mb-20 w-full max-w-xs">
+            <button onclick="enterApp()" class="btn-premium w-full text-lg">
+                ENTER NETWORK
+            </button>
+            <div class="flex justify-center gap-4 mt-8 opacity-60 text-lg">
+                <a href="https://www.youtube.com/@alhadimedia-i8b" target="_blank"><i class="fab fa-youtube hover:text-red-500 transition-colors"></i></a>
+                <a href="https://www.facebook.com/haditvswahili8" target="_blank"><i class="fab fa-facebook hover:text-blue-500 transition-colors"></i></a>
+                <a href="https://www.instagram.com/haditvswahili" target="_blank"><i class="fab fa-instagram hover:text-pink-500 transition-colors"></i></a>
+                <a href="https://haditv.co.uk" target="_blank"><i class="fas fa-globe hover:text-amber-400 transition-colors"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App UI -->
+    <div id="main-content" class="hide min-h-screen pb-12">
+        <header class="p-6 flex justify-between items-center bg-slate-900/40 backdrop-blur-md sticky top-0 z-50">
+            <button onclick="goBackToSplash()" class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
+                <i class="fas fa-home text-amber-400"></i>
+            </button>
+            <div class="flex items-center gap-3">
+                <img src="https://i.ibb.co/sJvqjQg0/alhadi-logo.png" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+                <div class="font-black text-lg tracking-tight">ALHADI <span class="text-amber-400">GLOBAL</span></div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center border border-white/10">
+                <i class="fas fa-bars"></i>
+            </div>
+        </header>
+
+        <main class="p-6 max-w-4xl mx-auto">
+            <!-- Hero Live Section -->
+            <div class="hero-card mb-8">
+                <div class="relative group cursor-pointer" onclick="openPlayer()">
+                    <img src="Live_P3.jpg" alt="Live" class="w-full h-80 object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 to-transparent"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-20 h-20 rounded-full bg-amber-400 flex items-center justify-center shadow-2xl scale-100 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-play text-black text-2xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-6 left-6">
+                        <div class="flex items-center gap-2 bg-red-600 px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-tighter mb-2 w-fit">
+                            <span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span> Live Now
+                        </div>
+                        <h2 class="text-3xl font-extrabold">Alhadi Global TV</h2>
+                        <p class="text-sm text-white/60">Official 24/7 International Stream</p>
+                    </div>
+                </div>
+                
+                <div class="p-6 bg-white/5 flex items-center justify-between border-t border-white/10">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white/40">Connect With Us</span>
+                    <div class="flex gap-2">
+                        <a href="https://www.youtube.com/@alhadimedia-i8b" target="_blank" class="social-btn-round"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/haditvswahili8" target="_blank" class="social-btn-round"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/haditvswahili" target="_blank" class="social-btn-round"><i class="fab fa-instagram"></i></a>
+                        <a href="https://haditv.co.uk" target="_blank" class="social-btn-round"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frequency/Info Section -->
+            <div class="p-8 bg-white/5 rounded-[32px] border border-white/10">
+                <h3 class="text-lg font-bold mb-4">Network Information</h3>
+                <p class="text-sm text-white/50 leading-relaxed mb-6">
+                    Join millions of viewers worldwide. ALHADI Global Network provides spiritual guidance and quality Islamic programming across all continents.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <div class="text-[10px] font-bold text-amber-400 uppercase mb-1">Coverage</div>
+                        <div class="text-sm font-semibold">Worldwide</div>
+                    </div>
+                    <div class="p-4 bg-white/5 rounded-2xl border border-white/5">
+                        <div class="text-[10px] font-bold text-amber-400 uppercase mb-1">Language</div>
+                        <div class="text-sm font-semibold">International</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Immersive Player Overlay -->
+    <div id="player-view" class="hide fixed inset-0 z-[200] bg-slate-950 overflow-y-auto">
+        <div class="p-6 flex items-center justify-between sticky top-0 z-[210] backdrop-blur-xl bg-slate-950/50">
+            <button onclick="closePlayer()" class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="font-bold text-xs tracking-widest uppercase text-amber-400">Now Playing</div>
+            <div class="w-12"></div>
+        </div>
+
+        <div class="w-full aspect-video bg-black sticky top-0 z-[205]">
+            <video id="video-stream" class="w-full h-full" controls autoplay playsinline></video>
+        </div>
+
+        <div class="p-8 max-w-4xl mx-auto">
+            <div class="flex flex-col gap-8">
+                <div>
+                    <h1 class="text-4xl font-black mb-4">ALHADI Global</h1>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="px-4 py-2 bg-amber-400/10 border border-amber-400/20 text-amber-400 rounded-xl text-xs font-bold uppercase">24/7 Live Feed</div>
+                    </div>
+                </div>
+
+                <!-- Social Engagement -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <a href="https://www.youtube.com/@alhadimedia-i8b" target="_blank" class="flex flex-col items-center gap-2 p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <i class="fab fa-youtube text-2xl text-red-500"></i>
+                        <span class="text-[10px] font-bold">YOUTUBE</span>
+                    </a>
+                    <a href="https://www.facebook.com/haditvswahili8" target="_blank" class="flex flex-col items-center gap-2 p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <i class="fab fa-facebook text-2xl text-blue-500"></i>
+                        <span class="text-[10px] font-bold">FACEBOOK</span>
+                    </a>
+                    <a href="https://www.instagram.com/haditvswahili" target="_blank" class="flex flex-col items-center gap-2 p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <i class="fab fa-instagram text-2xl text-pink-500"></i>
+                        <span class="text-[10px] font-bold">INSTAGRAM</span>
+                    </a>
+                    <a href="https://haditv.co.uk" target="_blank" class="flex flex-col items-center gap-2 p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <i class="fas fa-globe text-2xl text-amber-400"></i>
+                        <span class="text-[10px] font-bold">WEBSITE</span>
+                    </a>
+                </div>
+
+                <!-- Frequency Info -->
+                <div class="p-6 bg-amber-400/5 rounded-3xl border border-amber-400/20">
+                    <div class="flex items-center gap-3 mb-4">
+                        <i class="fas fa-satellite text-amber-400"></i>
+                        <h3 class="font-bold text-xs uppercase tracking-widest">Global Broadcast</h3>
+                    </div>
+                    <p class="text-white/60 text-sm leading-relaxed">
+                        ALHADI Global is broadcasted worldwide. For satellite settings and technical parameters, please visit our official website at haditv.co.uk.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const streamUrl = "https://zeuscdn724.com/lb0/alhadi/index.m3u8";
+        let hls = null;
+        const video = document.getElementById('video-stream');
+
+        function enterApp() {
+            const splash = document.getElementById('splash-screen');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hide');
+                document.getElementById('main-content').classList.remove('hide');
+            }, 600);
+        }
+
+        function goBackToSplash() {
+            document.getElementById('main-content').classList.add('hide');
+            const splash = document.getElementById('splash-screen');
+            splash.classList.remove('hide');
+            setTimeout(() => splash.style.opacity = '1', 10);
+        }
+
+        function openPlayer() {
+            document.getElementById('player-view').classList.remove('hide');
+            document.body.style.overflow = 'hidden';
+            
+            if (Hls.isSupported()) {
+                if (hls) hls.destroy();
+                hls = new Hls();
+                hls.loadSource(streamUrl);
+                hls.attachMedia(video);
+                hls.on(Hls.Events.MANIFEST_PARSED, () => video.play());
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+                video.src = streamUrl;
+                video.play();
+            }
+        }
+
+        function closePlayer() {
+            video.pause();
+            document.getElementById('player-view').classList.add('hide');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
